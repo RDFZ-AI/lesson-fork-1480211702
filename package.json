@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@11.13.1",
   "scripts": {
-    "build": "vite build argument-workshop --base=./ --outDir ../dist"
+    "build": "vite build argument-workshop --config vite.config.js --outDir ../dist"
   },
   "dependencies": {
     "react": "19.2.0",
