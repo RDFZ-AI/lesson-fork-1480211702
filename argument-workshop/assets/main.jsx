@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom';
 import './style.css';
 import './data.js';
 import './workshop.js';
+import './platform-identity.js';
 import { startWorkshop } from './app.js';
 
 const root = createRoot(document.getElementById('app'));
