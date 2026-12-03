@@ -17,12 +17,9 @@
 
 ## 1. 怎么打开
 
-- 直接双击 `index.html`，用 Chrome / Edge / Safari 打开。
-- 不需要安装依赖，不需要联网，不需要启动服务器。
-- 所有聊天、卡片、结构检查都保存在浏览器 `localStorage`。
-- 管理员总览：点页面底部“管理员模式”，或打开 `index.html#/admin`。
+请按仓库根目录 [README](../README.md) 构建并通过静态服务器访问。构思台与管理员总览共用同一入口，管理员总览可通过页面底部按钮或地址末尾的 `#/admin` 打开。
 
-> 建议用 Chrome 或 Edge。Safari 的本地存储策略偶尔会清理数据，正式课堂使用建议放到学校服务器或静态托管上。
+聊天、卡片和结构保存在当前浏览器的 `localStorage` 中；同源地址的旧版草稿会继续读取。浏览器清除站点数据、切换浏览器或更换域名时，草稿不会自动迁移。
 
 ---
 
@@ -150,7 +147,7 @@
 
 ## 5. 管理员模式
 
-打开 `index.html#/admin`，或点页面底部“管理员模式”。
+在构思台地址后加 `#/admin`，或点页面底部“管理员模式”。
 
 这是只读总览，不需要逐关作答，直接看：
 
@@ -183,62 +180,20 @@
 
 ### 接真实大模型
 
-保持 `Workshop.classify / synthesize / check / exportOutline` 的接口不变，把 `assets/workshop.js` 里的本地函数替换成后端请求即可：
-
-```js
-async function classify(text) {
-  const res = await fetch('/api/workshop/classify', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text })
-  });
-  return res.json();
-}
-```
-
-注意事项：
-
-- 不要把 API Key 写在前端，用学校服务器或 Serverless 做代理。
-- 提示词要包含：作文题目、学生原话、当前卡片结构、输出 JSON schema。
-- 让模型“先解释为什么这样归类，再给类型”，比只给标签更稳。
-- 增加内容安全与隐私说明；未成年人的文字不要随意上传到公共模型。
+当前没有网络 API。以后若接入后端，应以 `import.meta.env.BASE_URL` 为基础拼接 API 地址，并在服务端保护 API Key；不要把未成年人的文字随意上传到公共模型。
 
 ---
 
 ## 7. 文件结构
 
-```
-.
-├── index.html              # 入口，双击打开
-├── assets/
-│   ├── data.js             # 作文题目、两种模式、四阶段、归类/检查说明
-│   ├── workshop.js         # 归类、汇总论点、结构检查、导出提纲
-│   ├── app.js              # 页面、聊天、思路图、拖拽、管理员总览
-│   └── style.css           # 视觉与响应式
-├── docs/
-│   ├── design-notes.md
-│   ├── screenshot-intro.png
-│   ├── screenshot-workshop.png
-│   ├── screenshot-drag.png
-│   └── screenshot-admin.png
-└── README.md
-```
+- `assets/main.jsx`：React 入口。
+- `assets/app.js`：构思台界面与交互。
+- `assets/data.js`：题目和教学文案。
+- `assets/workshop.js`：本地归类、汇总、检查和导出规则。
+- `assets/style.css`：样式。
+- `docs/`：设计说明和截图。
 
-### 改题目 / 改文案
-
-1. 改 `assets/data.js` 里的 `COURSE.material` 和 `materialHtml`。
-2. 改 `COURSE.modes`、`COURSE.stages`、`COURSE.classification`、`COURSE.checks`。
-3. 改 `assets/workshop.js` 里的归类规则、检查逻辑、导出模板。
-4. 改 `assets/app.js` 里的界面文案和交互。
-
-### 本地预览
-
-直接打开 `index.html` 即可。若想用本地服务器：
-
-```bash
-python3 -m http.server 8000
-# 然后访问 http://localhost:8000
-```
+修改题目与文案可编辑 `assets/data.js`，修改本地规则可编辑 `assets/workshop.js`。构建与静态部署见根目录 README。
 
 ---
 

@@ -1,9 +1,8 @@
 /* 构思台：只管“把想法变成结构” */
-(function () {
+export function startWorkshop(renderPage) {
   const COURSE = window.COURSE;
   const NEW_KEY = 'commentator-workshop-v2';
   const OLD_KEY = 'commentator-academy-v1';
-  const app = document.getElementById('app');
 
   function defaultState() {
     return { v: 2, workshop: null };
@@ -212,10 +211,10 @@
 
   function render() {
     const content = ui.view === 'admin' ? adminHTML() : workshopHTML();
-    app.innerHTML = headerHTML() +
+    renderPage(headerHTML() +
       '<main class="main main--full">' + content + '</main>' +
       footerHTML() +
-      (ui.showExport && ui.view === 'workshop' ? exportModalHTML() : '');
+      (ui.showExport && ui.view === 'workshop' ? exportModalHTML() : ''));
     if (ui.chatDraft) {
       const input = document.getElementById('chat-input');
       if (input) input.value = ui.chatDraft;
@@ -1267,7 +1266,7 @@
     }
     if (hash && hash !== '#/' && hash !== '#/workshop') {
       try {
-        history.replaceState(null, '', location.pathname + location.search + '#/');
+        window.history.replaceState(null, '', location.pathname + location.search + '#/');
       } catch (err) {
         location.hash = '#/';
         return;
@@ -1286,4 +1285,4 @@
   window.addEventListener('hashchange', route);
   window.addEventListener('beforeunload', save);
   route();
-})();
+}
