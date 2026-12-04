@@ -17,8 +17,8 @@
 
 ## 1. 怎么打开
 
-- 直接双击 `index.html`，用 Chrome / Edge / Safari 打开。
-- 不需要安装依赖，不需要联网，不需要启动服务器。
+- 在仓库根目录运行 `pnpm install --frozen-lockfile` 和 `pnpm run build`，将 `workshop-dist/` 部署到静态服务器后打开。
+- 构建后的页面不需要后端或联网。
 - 所有聊天、卡片、结构检查都保存在浏览器 `localStorage`。
 - 管理员总览：点页面底部“管理员模式”，或打开 `index.html#/admin`。
 
@@ -209,7 +209,8 @@ async function classify(text) {
 
 ```
 .
-├── index.html              # 入口，双击打开
+├── index.html              # Vite 页面入口
+├── src/main.jsx            # React 入口
 ├── assets/
 │   ├── data.js             # 作文题目、两种模式、四阶段、归类/检查说明
 │   ├── workshop.js         # 归类、汇总论点、结构检查、导出提纲
@@ -233,10 +234,12 @@ async function classify(text) {
 
 ### 本地预览
 
-直接打开 `index.html` 即可。若想用本地服务器：
+先在仓库根目录构建，再启动本地服务器：
 
 ```bash
-python3 -m http.server 8000
+pnpm install --frozen-lockfile
+pnpm run build
+python3 -m http.server 8000 --directory workshop-dist
 # 然后访问 http://localhost:8000
 ```
 

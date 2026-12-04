@@ -1267,7 +1267,7 @@
     }
     if (hash && hash !== '#/' && hash !== '#/workshop') {
       try {
-        history.replaceState(null, '', location.pathname + location.search + '#/');
+        window.history.replaceState(null, '', location.pathname + location.search + '#/');
       } catch (err) {
         location.hash = '#/';
         return;
